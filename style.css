@@ -1,0 +1,1739 @@
+.hero-description p:first-child {
+
+    color: #5d68e2;
+
+}
+
+
+
+body.dark-mode .cursor {
+
+    background-color: #eaffb0 !important;
+
+}
+
+
+
+body.dark-mode .badge-hi,
+
+body.dark-mode .badge-hi span,
+
+body.dark-mode .badge-hi strong {
+
+    color: #232323 !important;
+
+}
+
+
+
+/* Pastikan di akhir file agar menimpa semua aturan lain */
+
+body.dark-mode .badge-hi,
+
+body.dark-mode .badge-hi * {
+
+    color: #232323 !important;
+
+}
+
+
+
+body.dark-mode .hero-description p:first-child {
+
+    color: #eaffb0 !important;
+
+}
+
+
+
+body.dark-mode .badge-hi {
+
+    background: #eaffb0 !important;
+
+    color: #232323 !important;
+
+}
+
+
+
+body.dark-mode .badge-hi * {
+
+    color: #000000 !important;
+
+}
+
+
+
+body.dark-mode .switch .slider {
+
+    background: #eaffb0 !important;
+
+}
+
+
+
+body.dark-mode .switch .slider:before {
+
+    background: #fff !important;
+
+}
+
+
+
+body.dark-mode .nav-links {
+
+    background: #232323 !important;
+
+}
+
+
+
+body.dark-mode .nav-container {
+
+    background: #111 !important;
+
+}
+
+
+
+body.dark-mode .nav-links {
+
+    background: #232323 !important;
+
+    border-radius: 2em;
+
+    padding: 0.2em 1.2em;
+
+}
+
+
+
+/* 1. RESET DASAR */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    cursor: none;
+
+    /* Sembunyikan kursor asli untuk diganti dot kursor */
+
+}
+
+
+
+body {
+
+    background-color: #ffffff;
+
+    font-family: 'Inter', sans-serif;
+
+    height: 100vh;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    /* Mencegah scroll saat di Home */
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+
+/* 2. CUSTOM CURSOR */
+
+.cursor {
+
+    width: 10px;
+
+    height: 10px;
+
+    background-color: #5d68e2;
+
+    border-radius: 50%;
+
+    position: fixed;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    transform: translate(-50%, -50%);
+
+    transition: transform 0.1s ease-out;
+
+}
+
+
+
+/* 3. NAVBAR */
+
+nav {
+
+    display: flex;
+
+    justify-content: center;
+
+    padding: 30px 0;
+
+    position: fixed;
+
+    width: 100%;
+
+    z-index: 100;
+
+}
+
+
+
+.nav-container {
+
+    background: rgba(255, 255, 255, 0.9);
+
+    backdrop-filter: blur(10px);
+
+    border: 1px solid #eeeeee;
+
+    padding: 10px 25px;
+
+    border-radius: 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 40px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+}
+
+
+
+.logo-circle {
+
+    width: 35px;
+
+    height: 35px;
+
+    background: #f0f0f0;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+}
+
+
+
+.nav-links {
+
+    display: flex;
+
+    list-style: none;
+
+    gap: 25px;
+
+    background: #f3f3f3;
+
+    border-radius: 2em;
+
+    padding: 0.2em 1.2em;
+
+}
+
+
+
+.nav-links a {
+
+    text-decoration: none;
+
+    color: #555;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition: 0.3s;
+
+}
+
+
+
+.nav-links a:hover {
+
+    color: #000;
+
+}
+
+
+
+.btn-contact {
+
+    background: #222;
+
+    color: white;
+
+    padding: 10px 22px;
+
+    border-radius: 25px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+}
+
+
+
+/* 4. HERO SECTION (HOME) */
+
+.hero {
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0 5%;
+
+}
+
+
+
+.hero-wrapper {
+
+    display: flex;
+
+    align-items: center;
+
+    /* Sejajar tengah secara vertikal */
+
+    justify-content: center;
+
+    position: relative;
+
+    width: 100%;
+
+}
+
+
+
+/* Tulisan Nama Besar */
+
+.big-name-text {
+
+    font-family: 'Bebas Neue', sans-serif;
+
+    font-size: clamp(80px, 14vw, 220px);
+
+    /* Ukuran font adaptif */
+
+    color: #1a1a1a;
+
+    line-height: 0.8;
+
+    z-index: 1;
+
+    white-space: nowrap;
+
+    /* Biar nama gak kepotong ke bawah */
+
+}
+
+
+
+/* Container Foto di Tengah */
+
+.photo-container {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin: 0 20px;
+
+    /* Jarak aman agar tidak menutupi teks */
+
+    flex-shrink: 0;
+
+    /* Mencegah foto gepeng */
+
+}
+
+
+
+.photo-box {
+
+    width: 340px;
+
+    /* Lebar kotak foto */
+
+    height: 480px;
+
+    /* Tinggi kotak foto */
+
+    background: #f8f8f8;
+
+    border-radius: 35px;
+
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    border: 1px solid #eeeeee;
+
+}
+
+
+
+.photo-box img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+
+/* Badge Hi di Kiri Bawah Foto */
+
+/* Badge Hi animasi mode terang/gelap */
+
+.badge-hi {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    left: -45px;
+
+    background: #5d68e2;
+
+    color: white;
+
+    width: 95px;
+
+    height: 95px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    transform: rotate(-12deg);
+
+    box-shadow: 0 10px 25px rgba(93, 104, 226, 0.4);
+
+    z-index: 3;
+
+    overflow: visible;
+
+    transition: background 0.5s, color 0.5s, box-shadow 0.5s, border-radius 0.5s, transform 0.7s cubic-bezier(.68, -0.55, .27, 1.55);
+
+}
+
+
+
+/* Animasi rotasi saat mode berubah */
+
+.badge-hi.rotating {
+
+    animation: badge-spin 0.7s cubic-bezier(.68, -0.55, .27, 1.55);
+
+}
+
+
+
+@keyframes badge-spin {
+
+    0% {
+
+        transform: rotate(-12deg);
+
+    }
+
+
+
+    60% {
+
+        transform: rotate(348deg);
+
+    }
+
+
+
+    100% {
+
+        transform: rotate(-12deg);
+
+    }
+
+}
+
+
+
+.badge-hi .hi-text {
+
+    position: relative;
+
+    z-index: 2;
+
+    transition: color 0.5s;
+
+}
+
+
+
+/* Matahari (mode terang) */
+
+.badge-hi.sun {
+
+    background: #ffe066;
+
+    color: #232323;
+
+    box-shadow: 0 0 24px 8px #ffe06688, 0 10px 25px rgba(93, 104, 226, 0.2);
+
+}
+
+
+
+.badge-hi.sun .rays {
+
+    position: absolute;
+
+    width: 120%;
+
+    height: 120%;
+
+    left: -10%;
+
+    top: -10%;
+
+    z-index: 1;
+
+}
+
+
+
+.badge-hi.sun .rays span {
+
+    position: absolute;
+
+    width: 10px;
+
+    height: 28px;
+
+    background: #ffe066;
+
+    border-radius: 5px;
+
+    left: 50%;
+
+    top: 0;
+
+    transform: translateX(-50%) rotate(var(--angle));
+
+    transform-origin: 50% 120%;
+
+    opacity: 0.7;
+
+    transition: background 0.5s;
+
+}
+
+
+
+/* Lingkaran biasa (mode gelap) */
+
+.badge-hi.circle {
+
+    background: #eaffb0 !important;
+
+    color: #232323 !important;
+
+    box-shadow: 0 2px 8px 0 #0001;
+
+}
+
+
+
+body.dark-mode .badge-hi.sun {
+
+    background: #eaffb0 !important;
+
+    color: #232323 !important;
+
+    box-shadow: 0 0 24px 8px #eaffb088, 0 2px 8px 0 #0001 !important;
+
+}
+
+
+
+body.dark-mode .badge-hi.sun .rays span {
+
+    background: #eaffb0 !important;
+
+}
+
+
+
+/* Mode terang: tulisan Hi tetap putih */
+
+.badge-hi {
+
+    color: #fff !important;
+
+}
+
+
+
+/* Mode gelap: tulisan Hi jadi abu tua */
+
+body.dark-mode .badge-hi,
+
+body.dark-mode .badge-hi * {
+
+    color: #232323 !important;
+
+}
+
+
+
+/* Deskripsi Teks di Bawah RAFI */
+
+.hero-description {
+
+    position: absolute;
+
+    right: 5%;
+
+    bottom: 100px;
+
+    /* Muncul di bawah area teks utama */
+
+    max-width: 260px;
+
+    text-align: left;
+
+}
+
+
+
+.hero-description p {
+
+    font-size: 15px;
+
+    color: #666;
+
+    line-height: 1.6;
+
+}
+
+
+
+/* 5. MODE TOGGLE VISUAL */
+
+.mode-toggle {
+
+    position: absolute;
+
+    bottom: 40px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+}
+
+
+
+.toggle-track {
+
+    width: 50px;
+
+    height: 26px;
+
+    background: #5d68e2;
+
+    border-radius: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 5px;
+
+}
+
+
+
+.toggle-ball {
+
+    width: 16px;
+
+    height: 16px;
+
+    background: white;
+
+    border-radius: 50%;
+
+}
+
+
+
+/* 6. RESPONSIVE (Untuk Tampilan Mobile) */
+
+@media (max-width: 900px) {
+
+    .hero-wrapper {
+
+        flex-direction: column;
+
+        /* Tumpuk vertikal di HP */
+
+        gap: 20px;
+
+    }
+
+
+
+    .big-name-text {
+
+        font-size: 80px;
+
+    }
+
+
+
+    .photo-box {
+
+        width: 240px;
+
+        height: 340px;
+
+    }
+
+
+
+    .hero-description {
+
+        position: static;
+
+        margin-top: 40px;
+
+        text-align: center;
+
+    }
+
+
+
+    .badge-hi {
+
+        width: 70px;
+
+        height: 70px;
+
+        font-size: 20px;
+
+        left: -20px;
+
+    }
+
+}
+
+
+
+/* Warna default (Mode Terang) */
+
+
+
+
+
+/* KHUSUS DARK MODE */
+/* --- PERBAIKAN STRUKTUR AGAR BISA DI-SCROLL --- */
+
+body {
+    height: auto !important;
+    /* Melepas kunci tinggi layar */
+    overflow-y: visible !important;
+    /* Mengaktifkan scroll vertikal */
+    overflow-x: hidden;
+    /* Mencegah geser kanan-kiri */
+}
+
+/* Memberikan jarak agar Home dan About tidak bertumpuk */
+.hero {
+    min-height: 100vh;
+    /* Pastikan Home minimal satu layar penuh */
+    margin-bottom: 50px;
+}
+
+/* --- STYLE SECTION ABOUT ME --- */
+
+.about-section {
+    padding: 150px 10% 100px 10%;
+    /* Padding atas lebih besar agar tidak mepet menu */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    width: 100%;
+}
+
+.about-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(50px, 8vw, 100px);
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.about-subtitle {
+    font-size: 18px;
+    color: #666;
+    max-width: 520px;
+    margin-bottom: 50px;
+    line-height: 1.6;
+}
+
+/* List UI/UX dkk */
+.skill-list {
+    list-style: none;
+}
+
+.skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    border-top: 1px solid #eeeeee;
+    transition: 0.4s ease;
+}
+
+.skill-left {
+    display: flex;
+    align-items: center;
+}
+
+.skill-num {
+    font-family: 'Bebas Neue';
+    font-size: 22px;
+    color: #999;
+    margin-right: 25px;
+}
+
+.skill-name {
+    font-family: 'Bebas Neue';
+    font-size: clamp(30px, 4vw, 48px);
+    transition: 0.3s ease;
+}
+
+.skill-arrow {
+    font-size: 28px;
+    color: #bbb;
+    transition: 0.4s ease;
+}
+
+/* Hover Effect */
+.skill-item:hover {
+    padding-left: 20px;
+}
+
+.skill-item:hover .skill-name {
+    color: #5d68e2;
+}
+
+.skill-item:hover .skill-arrow {
+    transform: rotate(45deg);
+    color: #1a1a1a;
+}
+
+/* Sisi Gambar Miring */
+.about-image-wrapper {
+    width: 340px;
+    height: 480px;
+    background: #f8f8f8;
+    border-radius: 35px;
+    transform: none;
+    /* Efek miring dihilangkan agar konsisten */
+    overflow: hidden;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+    margin-top: 40px;
+}
+
+.about-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: grayscale(100%);
+    transition: filter 0.4s;
+    cursor: pointer;
+}
+
+.about-image-wrapper img:hover,
+.about-image-wrapper img:active {
+    filter: none;
+}
+
+/* --- DARK MODE ADAPTATION --- */
+
+body.dark-mode .about-subtitle {
+    color: #aaa;
+}
+
+body.dark-mode .skill-item {
+    border-color: #333;
+}
+
+body.dark-mode .skill-item:hover .skill-name {
+    color: #eaffb0;
+}
+
+body.dark-mode .skill-item:hover .skill-arrow {
+    color: #fff;
+}
+
+body.dark-mode .about-image-wrapper {
+    background: #1a1a1a;
+    border-color: #333;
+}
+
+/* Responsive Mobile */
+@media (max-width: 900px) {
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image-wrapper {
+        transform: rotate(0);
+        height: 450px;
+        margin-top: 40px;
+    }
+}
+
+/* Styling Header List agar bisa diklik */
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    /* Memberi tanda bisa diklik */
+    width: 100%;
+}
+
+.skill-item {
+    display: block;
+    /* Mengubah flex jadi block untuk menampung konten bawah */
+    padding: 20px 0;
+    border-top: 1px solid #eeeeee;
+    transition: all 0.4s ease;
+}
+
+/* Styling Konten yang tersembunyi */
+.skill-description {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    padding-left: 45px;
+    /* Menyelaraskan dengan teks judul */
+}
+
+.skill-description p {
+    padding: 15px 0;
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+}
+
+body.dark-mode .skill-description p {
+    color: #aaa;
+}
+
+/* State saat Aktif (Terbuka) */
+.skill-item.active .skill-description {
+    max-height: 200px;
+    /* Sesuaikan dengan panjang teks */
+}
+
+.skill-item.active .skill-arrow {
+    transform: rotate(135deg);
+    /* Panah berputar ke bawah saat terbuka */
+    color: #5d68e2;
+}
+
+body.dark-mode .skill-item.active .skill-arrow {
+    color: #eaffb0;
+}
+
+.skill-item.active .skill-name {
+    color: #5d68e2;
+}
+
+body.dark-mode .skill-item.active .skill-name {
+    color: #eaffb0;
+}
+
+/* --- STYLE SECTION SKILLS --- */
+.skills-section {
+    padding: 100px 10%;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.skills-container {
+    width: 100%;
+}
+
+.section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(50px, 8vw, 100px);
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.skills-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Membagi dua kolom */
+    gap: 80px;
+}
+
+.skill-category h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: #5d68e2;
+    /* Default biru */
+    border-radius: 50%;
+    display: inline-block;
+}
+
+body.dark-mode .dot {
+    background-color: #eaffb0;
+    /* Jadi lime saat dark mode */
+}
+
+/* Progress Bar Styling */
+.skill-bar-container {
+    margin-bottom: 25px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.progress-line {
+    height: 8px;
+    width: 100%;
+    background: #f0f0f0;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+body.dark-mode .progress-line {
+    background: #333;
+}
+
+.progress-line span {
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+    transition: width 1.5s cubic-bezier(0.1, 0.42, 0.41, 1);
+}
+
+/* Warna-warna Garis */
+.line-orange {
+    background: #ff9f43;
+}
+
+.line-blue {
+    background: #5d68e2;
+}
+
+.line-purple {
+    background: #a55eea;
+}
+
+.line-lime {
+    background: #eaffb0;
+}
+
+/* Responsive untuk HP */
+@media (max-width: 850px) {
+    .skills-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* --- STYLE SECTION PORTOFOLIO --- */
+.portfolio-section {
+    position: relative;
+    padding: 120px 5%;
+    min-height: 100vh;
+    background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+    background-size: 20px 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+body.dark-mode .portfolio-section {
+    background-image: radial-gradient(#333 1px, transparent 1px);
+}
+
+.portfolio-bg-title {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(100px, 20vw, 300px);
+    color: rgba(0, 0, 0, 0.04);
+    white-space: nowrap;
+    z-index: 0;
+    letter-spacing: 10px;
+}
+
+body.dark-mode .portfolio-bg-title {
+    color: rgba(255, 255, 255, 0.02);
+}
+
+.portfolio-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* Mengatur Grid Menjadi 3 Kolom */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.portfolio-card {
+    background: #fff;
+    border-radius: 30px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body.dark-mode .portfolio-card {
+    background: #1a1a1a;
+}
+
+.card-image {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-8px);
+}
+
+.portfolio-card:hover .card-image img {
+    transform: scale(1.08);
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    color: #fff;
+}
+
+.card-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.card-text p {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.4;
+    max-width: 220px;
+}
+
+/* TOMBOL PANAH MENUJU GOOGLE DRIVE */
+.card-btn {
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s, color 0.3s;
+    z-index: 10;
+}
+
+/* --- FIX WARNA HOVER PANAH MODE GELAP --- */
+
+/* Mode Terang: Hover menjadi Biru, teks/panah menjadi Putih */
+.card-btn:hover {
+    background: #5d68e2 !important;
+    color: #ffffff !important;
+    transform: scale(1.1);
+}
+
+/* Mode Gelap: Hover menjadi Lime, teks/panah WAJIB HITAM PEKAT */
+body.dark-mode .card-btn:hover {
+    background: #eaffb0 !important;
+    color: #000000 !important;
+    /* !important memaksa warna panah menjadi hitam */
+    transform: scale(1.1);
+}
+
+/* Responsive Layar */
+@media (max-width: 1024px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- STYLE JUDUL PORTOFOLIO ATAS (DI TENGAH) --- */
+.portfolio-visible-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 70px);
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+    text-align: center;
+    /* Mengubah posisi teks ke tengah halaman */
+    color: #1a1a1a;
+    position: relative;
+    z-index: 2;
+}
+
+/* Warna Judul saat Mode Gelap */
+body.dark-mode .portfolio-visible-title {
+    color: #ffffff;
+}
+
+
+
+
+
+
+
+
+/* --- STYLE STYLE HALAMAN CV PORTABLE --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Bebas+Neue&display=swap');
+
+.cv-section {
+    padding: 80px 10%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent !important;
+    /* Warna latar belakang mengikuti tema asli web */
+}
+
+/* Judul Utama */
+.cv-visible-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(45px, 6vw, 75px);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #1a1a1a;
+}
+
+body.dark-mode .cv-visible-title {
+    color: #ffffff !important;
+}
+
+/* Area Tombol Unduh */
+.cv-action-area {
+    margin-bottom: 40px;
+}
+
+.download-btn {
+    background: #5d68e2;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(93, 104, 226, 0.3);
+}
+
+.download-btn:hover {
+    background: #eaffb0;
+    color: #000000;
+    transform: translateY(-2px);
+}
+
+/* KOTAK CV UTAMA (Warna Terkunci Total) */
+.cv-box {
+    width: 100%;
+    max-width: 880px;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 45px !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 40px !important;
+    color: #2d3748 !important;
+    box-sizing: border-box !important;
+}
+
+body.dark-mode .cv-box {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #2d3748 !important;
+}
+
+/* Kolom Kiri - Sidebar */
+.cv-sidebar {
+    width: 290px !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 35px !important;
+    border-right: 1px dashed #e2e8f0 !important;
+    padding-right: 25px !important;
+    box-sizing: border-box !important;
+}
+
+body.dark-mode .cv-sidebar {
+    border-right-color: #e2e8f0 !important;
+}
+
+.photo-card-frame {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    text-align: center !important;
+}
+
+body.dark-mode .photo-card-frame {
+    background: #f8fafc !important;
+}
+
+.photo-view {
+    width: 100% !important;
+    height: 250px !important;
+    background: #edf2f7 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+
+.photo-view img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+.photo-caption h2 {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 20px !important;
+    color: #1a202c !important;
+    margin: 15px 0 4px 0 !important;
+}
+
+body.dark-mode .photo-caption h2 {
+    color: #1a202c !important;
+}
+
+.photo-caption p {
+    font-family: 'Bebas Neue', sans-serif !important;
+    font-size: 14px !important;
+    letter-spacing: 1.5px !important;
+    color: #718096 !important;
+    margin: 0 !important;
+}
+
+body.dark-mode .photo-caption p {
+    color: #718096 !important;
+}
+
+/* List Info Kontak */
+.info-details {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+}
+
+.info-details li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+}
+
+.info-details li i {
+    color: #5d68e2 !important;
+    font-size: 16px !important;
+    margin-top: 3px !important;
+    width: 20px !important;
+    text-align: center !important;
+}
+
+.info-details small {
+    display: block !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    color: #a0aec0 !important;
+    font-weight: 700 !important;
+    margin-bottom: 2px !important;
+}
+
+body.dark-mode .info-details small {
+    color: #a0aec0 !important;
+}
+
+.info-details span {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #2d3748 !important;
+    line-height: 1.4 !important;
+    word-break: break-all !important;
+}
+
+body.dark-mode .info-details span {
+    color: #2d3748 !important;
+}
+
+/* Kolom Kanan - Konten Utama */
+.cv-main-content {
+    flex-grow: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 30px !important;
+    box-sizing: border-box !important;
+}
+
+.content-segment {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.segment-title {
+    font-family: 'Bebas Neue', sans-serif !important;
+    font-size: 24px !important;
+    color: #1a202c !important;
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    border-bottom: 2px solid #edf2f7 !important;
+    padding-bottom: 6px !important;
+    letter-spacing: 0.5px !important;
+}
+
+body.dark-mode .segment-title {
+    color: #1a202c !important;
+    border-bottom-color: #edf2f7 !important;
+}
+
+.segment-title i {
+    color: #5d68e2 !important;
+}
+
+.segment-desc {
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    color: #4a5568 !important;
+    text-align: justify !important;
+    margin: 0 !important;
+}
+
+body.dark-mode .segment-desc {
+    color: #4a5568 !important;
+}
+
+/* Grid Tampilan Skill List */
+.skill-list-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+}
+
+.skill-list-box h4 {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #5d68e2 !important;
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+    text-transform: uppercase !important;
+}
+
+.skill-list-box ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+.skill-list-box li {
+    font-size: 13px !important;
+    color: #4a5568 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+body.dark-mode .skill-list-box li {
+    color: #4a5568 !important;
+}
+
+.bullet-tick {
+    width: 6px !important;
+    height: 6px !important;
+    background: #ff9f43 !important;
+    border-radius: 50% !important;
+    display: inline-block !important;
+}
+
+/* Timeline Struktur Pendidikan */
+.timeline-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+}
+
+.timeline-row {
+    display: flex !important;
+    gap: 15px !important;
+}
+
+.timeline-badge {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    background: #edf2f7 !important;
+    color: #4a5568 !important;
+    padding: 4px 10px !important;
+    border-radius: 20px !important;
+    height: fit-content !important;
+    white-space: nowrap !important;
+    width: 100px !important;
+    text-align: center !important;
+}
+
+body.dark-mode .timeline-badge {
+    background: #edf2f7 !important;
+    color: #4a5568 !important;
+}
+
+.timeline-info {
+    flex-grow: 1 !important;
+}
+
+.timeline-info h5 {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #1a202c !important;
+    margin: 0 0 4px 0 !important;
+}
+
+body.dark-mode .timeline-info h5 {
+    color: #1a202c !important;
+}
+
+.timeline-info p {
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    color: #718096 !important;
+    margin: 0 !important;
+}
+
+body.dark-mode .timeline-info p {
+    color: #718096 !important;
+}
+
+/* --- ATURAN KHUSUS SAAT CETAK KE PDF (WINDOW PRINT) --- */
+@media print {
+    body * {
+        visibility: hidden;
+        /* Sembunyikan semua elemen web biasa */
+    }
+
+    #cv-content,
+    #cv-content * {
+        visibility: visible;
+        /* Hanya tampilkan Kotak CV */
+    }
+
+    #cv-content {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0px !important;
+    }
+
+    .cv-section {
+        padding: 0 !important;
+    }
+}
+
+/* Responsif Layar HP */
+@media (max-width: 850px) {
+    .cv-box {
+        flex-direction: column !important;
+        padding: 30px 20px !important;
+    }
+
+    .cv-sidebar {
+        width: 100% !important;
+        border-right: none !important;
+        border-bottom: 1px dashed #e2e8f0 !important;
+        padding-right: 0 !important;
+        padding-bottom: 25px !important;
+    }
+
+    .skill-list-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+
+
+/* --- GAYA UNTUK MENU YANG AKTIF (ACTIVE LINK) --- */
+
+/* Warna saat mode terang (Default) */
+.nav-links a.active {
+    color: #5d68e2 !important;
+    /* Warna aksen menu aktif */
+    font-weight: 700;
+    border-bottom: 2px solid #5d68e2;
+    padding-bottom: 4px;
+}
+
+/* Warna otomatis berubah saat mode gelap (Dark Mode aktif) */
+body.dark-mode .nav-links a.active {
+    color: #eaffb0 !important;
+    /* Warna aksen terang kontras untuk mode gelap */
+    border-bottom-color: #eaffb0;
+}
+
+/* Transisi halus saat warna berubah */
+.nav-links a {
+    transition: color 0.3s ease, border-color 0.3s ease;
+}

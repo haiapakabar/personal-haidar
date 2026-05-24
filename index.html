@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Haidar Rafi | Personal Branding</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+
+
+
+
+<body>
+
+
+
+
+
+    <div class="cursor"></div>
+
+
+
+    <nav>
+
+        <div class="nav-container">
+
+            <div class="nav-logo">
+
+                <div class="logo-circle">H</div>
+
+            </div>
+
+            <ul class="nav-links">
+
+                <li><a href="#">Home</a></li>
+
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#skills">Skills</a></li>
+
+                <li><a href="#portfolio">Portofolio</a></li>
+
+                <li><a href="#cv">CV</a></li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+
+    <section class="hero">
+
+        <div class="hero-wrapper">
+
+            <h1 class="big-name-text">HAIDAR</h1>
+
+
+
+            <div class="photo-container">
+
+
+
+                <div class="photo-box">
+
+                    <img src="WhatsApp Image 2026-05-04 at 07.30.56.jpeg" alt="Foto Haidar" class="photo">
+
+                </div>
+
+                <div class="badge-hi sun" id="badgeHi">
+
+                    <span class="hi-text">Hi</span>
+
+                    <span class="rays">
+
+                        <span style="--angle: 0deg"></span>
+
+                        <span style="--angle: 45deg"></span>
+
+                        <span style="--angle: 90deg"></span>
+
+                        <span style="--angle: 135deg"></span>
+
+                        <span style="--angle: 180deg"></span>
+
+                        <span style="--angle: 225deg"></span>
+
+                        <span style="--angle: 270deg"></span>
+
+                        <span style="--angle: 315deg"></span>
+
+                    </span>
+
+                </div>
+
+                <div style="margin-top:16px; display:flex; align-items:center; justify-content:center;">
+
+                    <label class="switch">
+
+                        <input type="checkbox" id="theme-slider">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+
+            <h1 class="big-name-text">RAFI</h1>
+
+
+
+            <div class="hero-description">
+
+                <p>Creative Mind in Progress.</p>
+
+                <p>I'm a Semarang-based digital designer and creative enthusiast.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <script>
+
+        // Script untuk kursor yang mengikuti mouse
+
+        const cursor = document.querySelector('.cursor');
+
+        document.addEventListener('mousemove', (e) => {
+
+            cursor.style.left = e.clientX + 'px';
+
+            cursor.style.top = e.clientY + 'px';
+
+        });
+
+
+
+        // Script untuk slider tema
+
+        const themeSlider = document.getElementById('theme-slider');
+
+        // Animasi badge Hi
+
+        const badgeHi = document.getElementById('badgeHi');
+
+        function animateBadge(isDark) {
+
+            badgeHi.classList.add('rotating');
+
+            setTimeout(() => {
+
+                badgeHi.classList.remove('rotating');
+
+                if (isDark) {
+
+                    badgeHi.classList.remove('sun');
+
+                    badgeHi.classList.add('circle');
+
+                } else {
+
+                    badgeHi.classList.remove('circle');
+
+                    badgeHi.classList.add('sun');
+
+                }
+
+            }, 700);
+
+        }
+
+
+
+        function setTheme(isRight) {
+
+            if (isRight) {
+
+                document.body.classList.add('dark-mode');
+
+                animateBadge(true);
+
+            } else {
+
+                document.body.classList.remove('dark-mode');
+
+                animateBadge(false);
+
+            }
+
+        }
+
+        // Set tema awal (kiri)
+
+        setTheme(false);
+
+        animateBadge(false);
+
+        themeSlider.addEventListener('change', (e) => {
+
+            setTheme(e.target.checked);
+
+        });
+
+    </script>
+
+    <style>
+        .big-name-text {
+
+            display: block;
+
+        }
+
+
+
+        html,
+
+        body {
+
+            transition: background 0.7s cubic-bezier(.68, -0.55, .27, 1.55), color 0.7s cubic-bezier(.68, -0.55, .27, 1.55);
+
+        }
+
+
+
+        .big-name-text,
+
+        .hero-description,
+
+        .photo-box span,
+
+        .badge-hi,
+
+        p,
+
+        a,
+
+        li,
+
+        .logo-circle {
+
+            transition: color 0.7s cubic-bezier(.68, -0.55, .27, 1.55), background 0.7s cubic-bezier(.68, -0.55, .27, 1.55);
+
+        }
+
+
+
+        .btn-contact {
+
+            transition: background 0.7s cubic-bezier(.68, -0.55, .27, 1.55), color 0.7s cubic-bezier(.68, -0.55, .27, 1.55), box-shadow 0.7s cubic-bezier(.68, -0.55, .27, 1.55);
+
+        }
+
+
+
+        body.dark-mode {
+
+            background: #232323 !important;
+
+            color: #fff !important;
+
+        }
+
+
+
+        body.dark-mode .big-name-text,
+
+        body.dark-mode .hero-description,
+
+        body.dark-mode .photo-box span,
+
+        body.dark-mode .badge-hi,
+
+        body.dark-mode p,
+
+        body.dark-mode a,
+
+        body.dark-mode li,
+
+        body.dark-mode .logo-circle {
+
+            color: #fff !important;
+
+        }
+
+
+
+        /* Tidak mengubah background nav pada mode gelap */
+
+        body.dark-mode .nav-links {
+
+            background: #111 !important;
+
+            border-radius: 2em;
+
+            padding: 0.2em 1.2em;
+
+        }
+
+
+
+        body.dark-mode .nav-links a {
+
+            color: #fff !important;
+
+        }
+
+
+
+        body.dark-mode .btn-contact {
+
+            background: #eaffb0 !important;
+
+            color: #181c1b !important;
+
+            border: none !important;
+
+            font-weight: 600;
+
+            box-shadow: 0 2px 8px 0 #0001;
+
+        }
+
+
+
+        /* Custom switch slider */
+
+        .switch {
+
+            position: relative;
+
+            display: inline-block;
+
+            width: 48px;
+
+            height: 26px;
+
+        }
+
+
+
+        .switch input {
+
+            opacity: 0;
+
+            width: 0;
+
+            height: 0;
+
+        }
+
+
+
+        .slider {
+
+            position: absolute;
+
+            cursor: pointer;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            bottom: 0;
+
+            background-color: #ccc;
+
+            transition: .4s;
+
+            border-radius: 26px;
+
+        }
+
+
+
+        .slider:before {
+
+            position: absolute;
+
+            content: "";
+
+            height: 20px;
+
+            width: 20px;
+
+            left: 3px;
+
+            bottom: 3px;
+
+            background-color: white;
+
+            transition: .4s;
+
+            border-radius: 50%;
+
+        }
+
+
+
+        input:checked+.slider {
+
+            background-color: #39ff14;
+
+        }
+
+
+
+        input:checked+.slider:before {
+
+            transform: translateX(22px);
+
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+
+
+
+</html>
+
+
+
+
+
+
+
+
+<section class="about-section" id="about">
+    <div class="about-container">
+        <div class="about-text-content">
+            <h2 class="about-title">ABOUT ME</h2>
+            <p class="about-subtitle">Visual storyteller yang berbasis di Semarang. Penjelajah dunia desain, pecinta
+                strategi di balik game, dan praktisi disiplin melalui gerak tari serta seni baking.</p>
+
+            <ul class="skill-list">
+                <li class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-left">
+                            <span class="skill-num">1.</span>
+                            <span class="skill-name">PROFIL</span>
+                        </div>
+                        <span class="skill-arrow">↗</span>
+                    </div>
+                    <div class="skill-description">
+                        <p>Nama saya Haidar Rafi Jaelani, biasa dipanggil Haidar. Saya adalah anak tunggal yang tumbuh
+                            dengan rasa ingin tahu tinggi terhadap dunia kreatif. Saat ini saya bersekolah di SMKN 07
+                            Semarang.
+
+                            Cita-cita saya adalah menjadi seorang Graphic Designer profesional, dan juga seorang Dokter
+                            — karena saya percaya kreativitas dan kepedulian terhadap sesama bisa berjalan beriringan.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-left">
+                            <span class="skill-num">2.</span>
+                            <span class="skill-name">RIWAYAT PENDIDIKAN</span>
+                        </div>
+                        <span class="skill-arrow">↗</span>
+                    </div>
+                    <div class="skill-description">
+                        <p>
+                            <strong>SMK:</strong> SMKN 07 Semarang (Saat Ini)<br>
+                            <strong>SMP:</strong> SMPN 06 Semarang<br>
+                            <strong>SD/TK:</strong> Kusuma Bhakti<br><br>
+                            Tumbuh dan belajar sepenuhnya di kota Semarang. Setiap jenjang pendidikan telah membentuk
+                            karakter saya menjadi pribadi yang ulet dan kreatif, terutama selama menempuh pendidikan
+                            teknik di SMKN 07.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-left">
+                            <span class="skill-num">3.</span>
+                            <span class="skill-name">HOBI & MINAT</span>
+                        </div>
+                        <span class="skill-arrow">↗</span>
+                    </div>
+                    <div class="skill-description">
+                        <p>
+                            <strong>Creative:</strong> Menggambar, Ilustrasi Digital, & Desain 🖥️<br>
+                            <strong>Lifestyle:</strong> Baking 🧁 & Menari 💃<br>
+                            <strong>Entertainment:</strong> Game 🎮<br><br>
+                            Dunia saya dipenuhi dengan kreativitas yang beragam. Saya mengekspresikan diri melalui seni
+                            visual dan gerak, namun juga sangat menikmati ketelitian yang dibutuhkan dalam baking dan
+                            strategi dalam bermain game.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-left">
+                            <span class="skill-num">4.</span>
+                            <span class="skill-name">KELEBIHAN DIRI</span>
+                        </div>
+                        <span class="skill-arrow">↗</span>
+                    </div>
+                    <div class="skill-description">
+                        <p>
+                            <strong>Hard Skills:</strong> Canva, Dasar Desain Grafis, Editing, Baking, & Menari. <br>
+                            <strong>Soft Skills:</strong> Kreatif, Teliti, Disiplin, & Fast Learner. <br><br>
+                            Saya adalah pribadi yang menggabungkan kreativitas desain dengan ketelitian tinggi.
+                            Pengalaman dalam baking dan menari mengajarkan saya tentang kesabaran dan disiplin, yang
+                            selalu saya terapkan dalam setiap proyek desain yang saya kerjakan.
+                        </p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="about-visual-side">
+            <div id="photoTarget" class="about-image-wrapper">
+                <img src="WhatsApp Image 2026-05-04 at 07.31.38.jpeg" alt="Foto Profil">
+            </div>
+        </div>
+</section>
+
+<script>
+    // Ambil semua elemen skill item
+    const skillItems = document.querySelectorAll('.skill-item');
+
+    skillItems.forEach(item => {
+        // Cari bagian header di dalam item
+        const header = item.querySelector('.skill-header');
+
+        header.addEventListener('click', () => {
+            // Cek apakah item ini sudah aktif
+            const isActive = item.classList.contains('active');
+
+            // Tutup semua item lain yang mungkin sedang terbuka (optional, biar rapi)
+            skillItems.forEach(otherItem => {
+                otherItem.classList.remove('active');
+            });
+
+            // Jika sebelumnya tidak aktif, maka buka. Jika sudah aktif, maka tertutup.
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        });
+    });
+</script>
+
+
+
+
+
+
+<section class="skills-section" id="skills">
+    <div class="skills-container">
+        <h2 class="section-title">MY SKILLS</h2>
+
+        <div class="skills-wrapper">
+            <div class="skill-category">
+                <h3><span class="dot"></span> Technical Skills</h3>
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Canva</span><span>85%</span></div>
+                    <div class="progress-line"><span style="width: 85%;" class="line-orange"></span></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Dasar Desain Grafis</span><span>70%</span></div>
+                    <div class="progress-line"><span style="width: 70%;" class="line-orange"></span></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Editing Gambar</span><span>65%</span></div>
+                    <div class="progress-line"><span style="width: 65%;" class="line-blue"></span></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>HTML & CSS Dasar</span><span>45%</span></div>
+                    <div class="progress-line"><span style="width: 45%;" class="line-purple"></span></div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3><span class="dot"></span> Creative Skills</h3>
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Menari</span><span>95%</span></div>
+                    <div class="progress-line"><span style="width: 95%;" class="line-lime"></span></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Kreativitas Visual</span><span>85%</span></div>
+                    <div class="progress-line"><span style="width: 85%;" class="line-orange"></span></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Baking Kue Kering</span><span>70%</span></div>
+                    <div class="progress-line"><span style="width: 70%;" class="line-blue"></span></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Attention to Detail</span><span>80%</span></div>
+                    <div class="progress-line"><span style="width: 80%;" class="line-lime"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+<section class="portfolio-section" id="portfolio">
+    <div class="portfolio-bg-title">PORTOFOLIO</div>
+
+    <div class="portfolio-container">
+        <h2 class="portfolio-visible-title">PORTOFOLIO</h2>
+
+        <div class="portfolio-grid">
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="ui ux.png" alt="Project 1">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>UI/UX Design</h3>
+                            <p>Desain interface aplikasi mobile modern.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1hmI5cXgtJT_AKrHGzu57_aeZVY23y6H_/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="desain katalog.png" alt="Project 2">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>Catalog Design</h3>
+                            <p>Perancangan layout brosur katalog produk promosi.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1KV_1-bk68rxU3pUzClkehsfOvNnYcQ6i/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="desain mug.png" alt="Project 3">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>Merchandise Design</h3>
+                            <p>Desain visual kreatif untuk cetak media cetakan mug.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1qmTpuxbxvZhr7a6-Y35y-J8kz0qyJ5Le/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="sertifikat moc.jpeg" alt="Project 4">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>Sertifikat Hour of Code (Minecraft Edition)</h3>
+                            <p>Diterbitkan oleh Code.org atas penyelesaian program pengenalan dasar Ilmu Komputer dan
+                                logika pemrograman menggunakan visual tema Minecraft.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/11bKElDWTklleV4dedwOvBGgJ8nXr7eKD/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="porsimaptar.jpeg" alt="Project 5">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>2nd Winner - Porsimaptar</h3>
+                            <p>Meraih Juara 2 pada ajang Porsimaptar dalam kategori Tari Kontemporer, menampilkan
+                                perpaduan ekspresi seni modern dan tradisional.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/19TOrDkEOqxss7i0R19KMUHRd3uik0FqA/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="komukino.jpeg" alt="Project 6">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>2nd Winner - Festival Komukino</h3>
+                            <p>Meraih Juara 2 dalam kompetisi Tari Kreasi tingkat regional dengan membawakan karya
+                                koreografi inovatif.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1XbYnRIIJ4g6t8YUJ0-cMsRC1y2ciTGWo/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="konf dhcp serv dan client cisco.png" alt="Project 7">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>Cisco DHCP Configuration</h3>
+                            <p>Implementasi distribusi IP otomatis Server & Client Cisco.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1jHgq2EXJaQ9q8Y3do7z4EpnW7yj4PzCx/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="konf nat dan konek internet.png" alt="Project 8">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>NAT & Internet Gateway</h3>
+                            <p>Konfigurasi translasi alamat jaringan menuju koneksi internet.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1329TmKJHkjv0jXl3saGzVig4xBPAVcO9/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="konfigurasi limit bandwidth.png" alt="Project 9">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>Bandwidth Management</h3>
+                            <p>Manajemen pembatasan kecepatan trafik jaringan data client.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1AV8FzK_mZzkI6Y3J6pq4Uh4PodUIAk5c/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="routing dynamic ospf.png" alt="Project 10">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>Dynamic Routing OSPF</h3>
+                            <p>Konfigurasi rute jaringan otomatis berbasis protokol OSPF.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1ya9R2gZuLjBrLoTYMEjzNdxGQBYpVoiy/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="routing static 2 rout.png" alt="Project 11">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>Static Routing Layout</h3>
+                            <p>Pemetaan jalur komunikasi data manual antar dua router.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1LNCKLnpZ3nCRPGZvChXFNi_hRpil8sKA/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="card-image">
+                    <img src="scan network.png" alt="Project 12">
+                    <div class="card-overlay">
+                        <div class="card-text">
+                            <h3>Network Scan Analysis</h3>
+                            <p>Pemindaian dan pemetaan perangkat aktif di dalam jaringan lokal.</p>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1LfsndtR_mrCIklEb2DR6dmje9PhMrSZi/view?usp=sharing"
+                            target="_blank" class="card-btn">→</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+<section class="cv-section" id="cv">
+
+    <h2 class="cv-visible-title">MY CV!</h2>
+
+    <div class="cv-action-area">
+        <button onclick="downloadCV()" class="download-btn">
+            <i class="fa-solid fa-print"></i> Cetak / Save PDF
+        </button>
+    </div>
+
+    <div class="cv-box" id="cv-content">
+
+        <div class="cv-sidebar">
+
+            <div class="photo-card-frame">
+                <div class="photo-view">
+                    <img src="WhatsApp Image 2026-05-04 at 07.31.38.jpeg" alt="Haidar Rafi Jaelani">
+                </div>
+                <div class="photo-caption">
+                    <h2>Haidar Rafi Jaelani</h2>
+                    <p>Visual Designer</p>
+                </div>
+            </div>
+
+            <div class="info-sheet">
+                <ul class="info-details">
+                    <li>
+                        <i class="fa-solid fa-calendar-day"></i>
+                        <div>
+                            <small>Tempat, Tanggal Lahir</small>
+                            <span>Semarang, 29 Oktober 2008</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-user-shield"></i>
+                        <div>
+                            <small>Kebangsaan & Agama</small>
+                            <span>Indonesia, Islam</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-house-chimney"></i>
+                        <div>
+                            <small>Alamat Rumah</small>
+                            <span>Jl. Kebonkarjo RT 06 RW 07</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <div>
+                            <small>Email Resmi</small>
+                            <span>haiapakabarrrr@gmail.com</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <div>
+                            <small>Nomor Telepon / WA</small>
+                            <span>087713335638</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-brands fa-instagram-square"></i>
+                        <div>
+                            <small>Instagram</small>
+                            <span>@haikrj.xo</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cv-main-content">
+
+            <div class="content-segment">
+                <h3 class="segment-title"><i class="fa-solid fa-user"></i> About Me</h3>
+                <p class="segment-desc">
+                    Saya adalah seorang siswa didik dari SMKN 07 Semarang yang berfokus pada pengembangan kreativitas
+                    visual dan desain grafis. Memiliki dedikasi tinggi terhadap detail pekerjaan, disiplin, bertanggung
+                    jawab, serta menjadi seorang pembelajar cepat dalam menguasai berbagai hal baru.
+                </p>
+            </div>
+
+            <div class="content-segment">
+                <h3 class="segment-title"><i class="fa-solid fa-layer-group"></i> Expertise & Skills</h3>
+                <div class="skill-list-grid">
+                    <div class="skill-list-box">
+                        <h4>Technical Skills</h4>
+                        <ul>
+                            <li><span class="bullet-tick"></span> Menguasai Canva (Desain Digital)</li>
+                            <li><span class="bullet-tick"></span> Dasar Desain Grafis</li>
+                            <li><span class="bullet-tick"></span> Editing & Retouch Gambar</li>
+                        </ul>
+                    </div>
+                    <div class="skill-list-box">
+                        <h4>Creative & Soft Skills</h4>
+                        <ul>
+                            <li><span class="bullet-tick"></span> Seni Menari (Disiplin Gerak & Ritme)</li>
+                            <li><span class="bullet-tick"></span> Baking Kue Kering (Akurasi & Ketekunan)</li>
+                            <li><span class="bullet-tick"></span> Teliti Terhadap Detail & Sabar</li>
+                            <li><span class="bullet-tick"></span> Cepat Belajar Hal Baru</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-segment">
+                <h3 class="segment-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                <div class="timeline-container">
+                    <div class="timeline-row">
+                        <div class="timeline-badge">2024 - Sekarang</div>
+                        <div class="timeline-info">
+                            <h5>SMKN 07 Semarang</h5>
+                            <p>Pendidikan kejuruan bidang teknik dan pengembangan kompetensi desain visual.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-row">
+                        <div class="timeline-badge">2021 - 2024</div>
+                        <div class="timeline-info">
+                            <h5>SMPN 06 Semarang</h5>
+                            <p>Menyelesaikan pendidikan dasar tingkatan sekolah menengah pertama.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-row">
+                        <div class="timeline-badge">2015 - 2021</div>
+                        <div class="timeline-info">
+                            <h5>SD Kusuma Bhakti</h5>
+                            <p>Menyelesaikan program studi wajib dasar tingkatan sekolah dasar.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-row">
+                        <div class="timeline-badge">2013 - 2015</div>
+                        <div class="timeline-info">
+                            <h5>TK Kusuma Bhakti</h5>
+                            <p>Pendidikan anak usia dini untuk pengenalan dasar kreativitas motorik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    async function downloadCV() {
+        const element = document.getElementById('cv-content');
+
+        if (!element) {
+            alert("Kotak CV tidak ditemukan!");
+            return;
+        }
+
+        // Tampilkan indikator loading sederhana biar kamu tahu skripnya bekerja
+        const tombol = document.querySelector('.btn-download'); // sesuaikan class tombolmu jika beda
+        if (tombol) tombol.innerText = "Memproses PDF...";
+
+        const { jsPDF } = window.jspdf;
+
+        // Menunggu semua gambar di dalam CV selesai dimuat di memori browser
+        const images = element.getElementsByTagName('img');
+        const promises = [];
+        for (let img of images) {
+            if (!img.complete) {
+                promises.push(new Promise(resolve => { img.onload = resolve; img.onerror = resolve; }));
+            }
+        }
+
+        await Promise.all(promises);
+
+        // Proses ambil gambar canvas
+        html2canvas(element, {
+            scale: 2,
+            useCORS: true,          // Mengizinkan gambar CORS
+            allowTaint: true,       // Mengizinkan gambar lokal non-server agar tidak merusak canvas
+            logging: false,
+            backgroundColor: "#ffffff"
+        }).then((canvas) => {
+            const imgData = canvas.toDataURL('image/jpeg', 0.95);
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const imgWidth = 190;
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+            pdf.addImage(imgData, 'JPEG', 10, 10, imgWidth, imgHeight);
+            pdf.save('CV_Haidar_Rafi_Jaelani.pdf');
+
+            if (tombol) tombol.innerText = "Download CV (PDF)";
+        }).catch((error) => {
+            console.error("Proses download gagal:", error);
+            alert("Gagal download otomatis karena pembatasan file lokal browser. Solusinya, buka lewat Live Server di VS Code ya!");
+            if (tombol) tombol.innerText = "Download CV (PDF)";
+        });
+    }
+</script>
+
+
+<script>// Mengambil semua elemen section yang memiliki ID dan semua link di dalam nav
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+        let currentSection = "";
+
+        // Deteksi section mana yang sedang mendominasi layar saat ini
+        sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+
+            // Jeda 150-200px agar perpindahan menu terasa pas sebelum section benar-benar mentok atas
+            if (window.scrollY >= sectionTop - 200) {
+                currentSection = section.getAttribute("id");
+            }
+        });
+
+        // Hapus kelas 'active' dari semua link, lalu pasang hanya di link yang aktif
+        navLinks.forEach((link) => {
+            link.classList.remove("active");
+
+            // Khusus untuk menu Home (href="#") jika scroll berada di paling atas halaman
+            if (window.scrollY < 100 && link.getAttribute("href") === "#") {
+                link.classList.add("active");
+            }
+            // Untuk section lainnya seperti #about, #skills, dll
+            else if (link.getAttribute("href") === `#${currentSection}`) {
+                link.classList.add("active");
+            }
+        });
+    });</script>
